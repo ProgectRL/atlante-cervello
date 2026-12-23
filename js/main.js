@@ -31,3 +31,15 @@ async function mostra() {
   }
 }
 addEventListener('hashchange', mostra); mostra();
+
+// Installazione: il pulsante compare solo dove il browser la propone.
+const installa = document.getElementById('installa'); let invito;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; installa.hidden = false; });
+installa.onclick = async () => { installa.hidden = true; await invito?.prompt(); invito = null; };
+addEventListener('appinstalled', () => { installa.hidden = true; });
+
+// Copia per l'uso senza rete, dopo che la pagina si è caricata.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const registra = () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Uso senza rete non disponibile', e));
+  document.readyState === 'complete' ? registra() : addEventListener('load', registra);
+}

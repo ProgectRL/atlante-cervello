@@ -15,6 +15,12 @@ Un sito interattivo in italiano per studiare il cervello e il sistema nervoso.
 2. In **Settings → Pages**, scegli **Deploy from a branch**, ramo `main`, cartella `/ (root)`, poi **Save**.
 3. Dopo un minuto o due il sito è su `https://<tuo-nome>.github.io/<repository>/`.
 
+## Installarlo come app
+
+Dal sito pubblicato: pulsante **Installa** in alto (Chrome, Edge, Android) oppure, su iPhone e iPad, **Condividi → Aggiungi alla schermata Home**. Dopo la prima apertura funziona anche senza rete.
+
+Se aggiungi, rinomini o togli un file, aggiorna l'elenco in `sw.js`.
+
 ## Provarlo sul computer
 
 Aprire `index.html` con un doppio clic non basta: il browser blocca i modelli 3D. Dalla cartella:
