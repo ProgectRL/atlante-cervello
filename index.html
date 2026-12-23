@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Atlante del cervello</title>
+<meta name="claude:search" content="Atlante interattivo del cervello in italiano. Si ruota, si smonta e si taglia un cervello anatomico in 3D, si studiano tavole con etichette, si esplorano nervi e organi del sistema nervoso e si provano esperimenti di neuroscienze. Fondo verde petrolio, strutture colorate per lobo.">
+<meta name="description" content="Un cervello in 3D da ruotare e smontare, tavole anatomiche, sistema nervoso ed esperimenti di neuroscienze.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c4047">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stile.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="testata">
+  <a class="marchio" href="#cervello">Atlante del cervello</a>
+  <nav aria-label="Sezioni">
+    <a href="#cervello">Cervello 3D</a>
+    <a href="#tavole">Tavole</a>
+    <a href="#sistema-nervoso">Sistema nervoso</a>
+    <a href="#neuroscienze">Neuroscienze</a>
+    <a href="#fonti">Fonti</a>
+  </nav>
+</header>
+<main>
+  <section id="v-cervello" class="vista palco-v">
+    <aside class="lato sinistro" id="c-strati" aria-label="Strutture"></aside>
+    <div class="centro">
+      <div class="palco" id="c-palco"><div class="attesa" id="c-attesa"><b>Preparo il cervello</b><progress max="1" value="0"></progress></div></div>
+      <div class="comandi" id="c-comandi"></div>
+    </div>
+    <aside class="lato destro" id="c-scheda" aria-live="polite"></aside>
+  </section>
+  <section id="v-tavole" class="vista carta" hidden></section>
+  <section id="v-sistema-nervoso" class="vista" hidden></section>
+  <section id="v-neuroscienze" class="vista" hidden></section>
+  <section id="v-fonti" class="vista carta" hidden></section>
+</main>
+<script>if(location.protocol==='file:')document.getElementById('c-attesa').innerHTML='<span>Aperto come file locale, il browser blocca i modelli 3D.<br>Pubblica la cartella su GitHub Pages, oppure avvia <b>python3 -m http.server</b> qui dentro e apri localhost:8000.</span>'</script>
+<noscript>Per usare l'atlante serve JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

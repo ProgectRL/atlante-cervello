@@ -1,0 +1,90 @@
+// Sistema nervoso: struttura, nervi, organi e loro doppia innervazione.
+const CRANICI = ['olfattivo','ottico','oculomotore','trocleare','trigemino','abducente','facciale','vestibolococleare','glossofaringeo','vago','accessorio','ipoglosso'];
+const SPINALI = ['radici-ant','radici-post','plesso-brachiale','radiale','mediano','ulnare','muscolocutaneo','ascellare','intercostali','plesso-lombosacrale','femorale','otturatorio','ischiatico','tibiale','fibulare','pudendo','cauda'];
+export const C = { centrale:'#f3b6a8', nervi:'#ffd84a', simp:'#ff8a5c', para:'#6fd0e8', enterico:'#a9d98a' };
+export const RAMI = {
+  tutto:{ n:'Sistema nervoso', c:C.nervi, m:['encefalo','tronco-cervelletto','midollo',...CRANICI,...SPINALI,'tronco-simpatico','splancnici'], v:[1.1,1.0,2.95], y:.88,
+    t:['Una sola rete, divisa per comodità di studio in due parti: quella centrale, che decide, e quella periferica, che collega. Quella periferica ha due modi di lavorare: uno somatico, in gran parte volontario, e uno autonomo, che regola gli organi senza che ce ne accorgiamo.'], f:[['Neuroni nell\'encefalo','circa 86 miliardi'],['Nervi cranici','12 paia'],['Nervi spinali','31 paia']] },
+  centrale:{ n:'Centrale', c:C.centrale, m:['encefalo','tronco-cervelletto','midollo'], v:[1.3,1.6,1.9], y:1.32,
+    t:['Encefalo e midollo spinale, protetti da cranio e colonna vertebrale, avvolti nelle meningi e immersi nel liquido cerebrospinale.','Riceve le informazioni, le confronta con la memoria, decide e comanda. Le sue fibre, una volta interrotte, ricrescono pochissimo: per questo le lesioni del midollo sono spesso permanenti.'] },
+  encefalo:{ n:'Encefalo', c:C.centrale, m:['encefalo','tronco-cervelletto'], v:[.55,1.72,.6], y:1.61,
+    t:['Cervello, tronco encefalico e cervelletto. Pesa circa 1,3-1,4 chili, il 2% del corpo, e consuma circa il 20% dell\'energia a riposo.'], link:['#cervello','Smontalo in 3D'] },
+  midollo:{ n:'Midollo spinale', c:C.centrale, m:['midollo','cauda','radici-ant','radici-post'], v:[.5,1.3,-1.5], y:1.24,
+    t:['Un cordone lungo circa 45 centimetri, spesso come un mignolo. Finisce all\'altezza delle prime vertebre lombari; più in basso continuano solo le radici, la cauda equina.','Davanti escono i comandi motori, dietro entrano le sensazioni: è la legge di Bell e Magendie. Il midollo sa anche rispondere da solo, con i riflessi.'], f:[['Segmenti','8 cervicali, 12 toracici, 5 lombari, 5 sacrali, 1 coccigeo']] },
+  periferico:{ n:'Periferico', c:C.nervi, m:[...CRANICI,...SPINALI,'tronco-simpatico','splancnici'], v:[1.1,1.0,2.95], y:.88,
+    t:['Tutti i nervi e i gangli fuori da cranio e colonna. Porta le sensazioni verso il centro (fibre afferenti) e i comandi verso muscoli e ghiandole (fibre efferenti).','A differenza del centrale può ripararsi: un assone reciso può ricrescere di circa un millimetro al giorno.'] },
+  somatico:{ n:'Somatico (volontario)', c:C.nervi, m:[...CRANICI.filter(x=>x!=='vago'),...SPINALI], v:[1.1,1.0,2.95], y:.88,
+    t:['Governa i muscoli scheletrici e porta alla coscienza tatto, dolore, temperatura, posizione del corpo, vista e udito.','È chiamato volontario perché ci permette di scegliere un gesto. Ma anche qui esistono i riflessi, e il respiro sta a metà strada: funziona da solo, eppure possiamo trattenerlo.'] },
+  motorio:{ n:'Via motoria', c:C.nervi, m:['radici-ant','plesso-brachiale','radiale','mediano','ulnare','muscolocutaneo','ascellare','plesso-lombosacrale','femorale','otturatorio','ischiatico','tibiale','fibulare','accessorio','oculomotore','trocleare','abducente','ipoglosso'], v:[1.1,1.0,2.95], y:.88,
+    t:['Dalla corteccia motoria al midollo, poi un unico neurone fino al muscolo. Il messaggero è sempre l\'acetilcolina, e l\'effetto è sempre lo stesso: contrazione.','Nella miastenia gravis il corpo attacca i recettori di questo messaggero e i muscoli si stancano in fretta.'] },
+  sensitivo:{ n:'Via sensitiva', c:C.nervi, m:['radici-post','trigemino','ottico','olfattivo','vestibolococleare','radiale','mediano','ulnare','intercostali','femorale','ischiatico','tibiale','fibulare','pudendo'], v:[1,1.1,-2.95], y:.88,
+    t:['I recettori di pelle, muscoli e organi di senso trasformano uno stimolo in impulsi. Il corpo cellulare di questi neuroni sta nei gangli spinali, accanto al midollo.','Tatto fine e posizione viaggiano veloci; dolore e temperatura più lenti. Per questo, se urti il piede, prima senti il colpo e un istante dopo il male.'] },
+  autonomo:{ n:'Autonomo (involontario)', c:C.simp, m:['tronco-simpatico','splancnici','vago'], s:['simp','para'], org:1, v:[1,1.35,2.2], y:1.25,
+    t:['Regola cuore, vasi, respiro, digestione, temperatura, vescica. Lavora in continuazione, senza chiedere permesso, sotto la guida di ipotalamo e tronco encefalico.','Quasi ogni organo riceve due comandi opposti: il simpatico mobilita, il parasimpatico ripristina. Non sono un interruttore, ma due mani sullo stesso volante.'] },
+  simpatico:{ n:'Simpatico', c:C.simp, m:['tronco-simpatico','splancnici'], s:['simp'], org:1, v:[1,1.35,2.1], y:1.25,
+    t:['Prepara all\'azione: lotta o fuga, ma anche alzarsi dal letto, fare le scale, avere freddo.','Nasce dal midollo tra il primo segmento toracico e il secondo lombare. La prima fibra è corta e si ferma in una catena di gangli accanto alla colonna; la seconda è lunga e raggiunge l\'organo.','Il messaggero finale è quasi sempre la noradrenalina, con un\'eccezione: le ghiandole sudoripare usano acetilcolina. Le ghiandole surrenali versano adrenalina direttamente nel sangue.'] },
+  parasimpatico:{ n:'Parasimpatico', c:C.para, m:['vago'], s:['para'], org:1, v:[1,1.4,2.1], y:1.25,
+    t:['Prevale a riposo: rallenta il cuore, avvia la digestione, svuota la vescica.','Nasce ai due estremi: dal tronco encefalico, con i nervi cranici III, VII, IX e X, e dai segmenti sacrali da S2 a S4. La prima fibra è lunga; il ganglio si trova vicino all\'organo o dentro la sua parete.','Il messaggero finale è l\'acetilcolina. Il nervo vago, da solo, porta circa tre quarti delle fibre parasimpatiche. La maggior parte delle sue fibre, però, sale: racconta al cervello come stanno i visceri.'] },
+  enterico:{ n:'Enterico', c:C.enterico, m:[], o:['esofago','stomaco','intestino'], org:1, v:[.7,1.2,1.5], y:1.05,
+    t:['Una rete di centinaia di milioni di neuroni nella parete del tubo digerente. Riceve consigli da simpatico e parasimpatico, ma sa muovere l\'intestino anche da solo: per questo è soprannominata secondo cervello.','Produce gran parte della serotonina del corpo insieme alle cellule della mucosa.'] },
+};
+export const ALBERO = ['tutto',[['centrale',['encefalo','midollo']],['periferico',[['somatico',['motorio','sensitivo']],['autonomo',['simpatico','parasimpatico','enterico']]]]]];
+
+export const NERVI = {
+  olfattivo:['I','Nervo olfattivo','Sensitivo','Odori.','Riconoscere caffè o menta a occhi chiusi.'],
+  ottico:['II','Nervo ottico','Sensitivo','Vista.','Leggere le lettere della tabella; guardare il campo visivo.'],
+  oculomotore:['III','Nervo oculomotore','Motorio e parasimpatico','Muove quasi tutti i muscoli dell\'occhio, alza la palpebra, stringe la pupilla.','Seguire un dito; illuminare la pupilla.'],
+  trocleare:['IV','Nervo trocleare','Motorio','Ruota l\'occhio verso il basso e l\'interno. È il più sottile.','Guardare in basso verso il naso, come per scendere le scale.'],
+  trigemino:['V','Nervo trigemino','Misto','Sensibilità di volto, denti e cornea; muscoli della masticazione.','Sfiorare fronte, guancia e mento; stringere i denti.'],
+  abducente:['VI','Nervo abducente','Motorio','Porta l\'occhio verso l\'esterno.','Guardare di lato.'],
+  facciale:['VII','Nervo facciale','Misto e parasimpatico','Espressioni del volto, gusto nei due terzi anteriori della lingua, lacrime e saliva.','Sorridere, alzare le sopracciglia, gonfiare le guance.'],
+  vestibolococleare:['VIII','Nervo vestibolococleare','Sensitivo','Udito ed equilibrio.','Sentire un fruscio vicino all\'orecchio.'],
+  glossofaringeo:['IX','Nervo glossofaringeo','Misto e parasimpatico','Gusto nel terzo posteriore della lingua, sensibilità della gola, ghiandola parotide, sensori della pressione.','Riflesso della gola.'],
+  vago:['X','Nervo vago','Misto e parasimpatico','Voce e deglutizione; cuore, polmoni e apparato digerente fino a metà del colon.','Dire "aaa" e osservare il palato; ascoltare la voce.'],
+  accessorio:['XI','Nervo accessorio','Motorio','Gira la testa e alza le spalle.','Alzare le spalle contro resistenza.'],
+  ipoglosso:['XII','Nervo ipoglosso','Motorio','Muove la lingua.','Tirare fuori la lingua: devia verso il lato leso.'],
+  'plesso-brachiale':['','Plesso brachiale','Misto','L\'intreccio, da C5 a T1, da cui nascono i nervi del braccio.',''],
+  radiale:['','Nervo radiale','Misto','Estende gomito, polso e dita. Se compresso dormendo sul braccio, il polso cade: è la "paralisi del sabato sera".',''],
+  mediano:['','Nervo mediano','Misto','Flette le dita e oppone il pollice; sensibilità di pollice, indice e medio. Si comprime nel tunnel carpale.',''],
+  ulnare:['','Nervo ulnare','Misto','Movimenti fini della mano, sensibilità del mignolo. È lui che dà la scossa quando urti il gomito.',''],
+  muscolocutaneo:['','Nervo muscolocutaneo','Misto','Flette il gomito con il bicipite.',''],
+  ascellare:['','Nervo ascellare','Misto','Alza il braccio con il deltoide.',''],
+  intercostali:['','Nervi intercostali','Misti','Muscoli tra le costole e fasce di pelle del torace. Il fuoco di Sant\'Antonio segue spesso il loro percorso.',''],
+  'plesso-lombosacrale':['','Plesso lombosacrale','Misto','L\'intreccio, da L1 a S4, da cui nascono i nervi di bacino e gambe.',''],
+  femorale:['','Nervo femorale','Misto','Estende il ginocchio. È il nervo del riflesso rotuleo.',''],
+  otturatorio:['','Nervo otturatorio','Misto','Avvicina le cosce.',''],
+  ischiatico:['','Nervo ischiatico (sciatico)','Misto','Il più grosso del corpo. Un\'ernia del disco che ne preme le radici causa la sciatica.',''],
+  tibiale:['','Nervo tibiale','Misto','Spinge il piede verso il basso; sensibilità della pianta.',''],
+  fibulare:['','Nervo fibulare (peroneo)','Misto','Alza la punta del piede. Accavallare a lungo le gambe può addormentarlo.',''],
+  pudendo:['','Nervo pudendo','Misto','Sensibilità dei genitali e controllo volontario degli sfinteri.',''],
+  'radici-ant':['','Radici anteriori','Motorie','Escono dal midollo con i comandi.',''],
+  'radici-post':['','Radici posteriori e gangli','Sensitive','Entrano nel midollo con le sensazioni.',''],
+  cauda:['','Cauda equina','Mista','Il fascio di radici sotto la fine del midollo.',''],
+  'tronco-simpatico':['','Catena del simpatico','Autonoma','Una fila di gangli ai due lati della colonna, dal collo al bacino.',''],
+  splancnici:['','Rami del simpatico','Autonomi','Collegano la catena ai visceri.',''],
+};
+export const DODICI = CRANICI;
+
+// organo: [nome, colore, simpatico(origine), effetto simp, para(origine), effetto para]
+export const ORGANI = {
+  occhi:{ n:'Occhi', c:'#eef3f5', so:'T1, ganglio cervicale superiore', s:'La pupilla si allarga: entra più luce.', po:'III nervo cranico, ganglio ciliare', p:'La pupilla si stringe e il cristallino mette a fuoco da vicino.' },
+  salivari:{ n:'Ghiandole salivari', c:'#e6b98a', so:'T1-T2, ganglio cervicale superiore', s:'Poca saliva, densa: la bocca secca prima di parlare in pubblico.', po:'VII e IX nervo cranico', p:'Saliva abbondante e fluida.' },
+  cuore:{ n:'Cuore', c:'#e0564a', so:'T1-T5', s:'Batte più in fretta e con più forza (recettori beta 1).', po:'X, nervo vago', p:'Rallenta (recettori muscarinici M2). Senza il vago, a riposo batterebbe circa 100 volte al minuto.' },
+  polmoni:{ n:'Polmoni e bronchi', c:'#e9a9a6', so:'T2-T5; conta soprattutto l\'adrenalina nel sangue', s:'I bronchi si allargano (recettori beta 2). È ciò che imitano gli spray per l\'asma.', po:'X, nervo vago', p:'I bronchi si stringono e producono muco.' },
+  fegato:{ n:'Fegato', c:'#a75a48', so:'T5-T9, ganglio celiaco', s:'Libera glucosio nel sangue: carburante pronto.', po:'X, nervo vago', p:'Accumula glucosio; la cistifellea si contrae.' },
+  stomaco:{ n:'Stomaco', c:'#d99680', so:'T5-T9, ganglio celiaco', s:'Rallenta: la digestione può aspettare.', po:'X, nervo vago', p:'Si muove e produce acido.' },
+  pancreas:{ n:'Pancreas', c:'#e8c07c', so:'T5-T9, ganglio celiaco', s:'Meno insulina, più zucchero in circolo.', po:'X, nervo vago', p:'Più enzimi digestivi e più insulina.' },
+  surreni:{ n:'Ghiandole surrenali', c:'#f0cf5b', so:'T5-T11, fibre dirette senza ganglio', s:'La parte interna versa adrenalina e noradrenalina nel sangue.', po:'Nessuna innervazione significativa', p:'Nessun effetto diretto.' },
+  reni:{ n:'Reni', c:'#b8584f', so:'T10-L1', s:'Liberano renina e trattengono sale: la pressione sale.', po:'Ruolo minimo', p:'Effetto trascurabile.' },
+  intestino:{ n:'Intestino', c:'#dc9d8f', so:'T10-L2, gangli mesenterici', s:'Si ferma e gli sfinteri si chiudono.', po:'X fino a metà colon, poi S2-S4', p:'Si muove e assorbe.' },
+  vescica:{ n:'Vescica', c:'#d9c777', so:'T11-L2', s:'Si rilassa e lo sfintere interno si chiude: trattiene.', po:'S2-S4', p:'Si contrae: si svuota. Lo sfintere esterno resta volontario.' },
+  genitali:{ n:'Organi genitali', c:'#d8a08f', so:'T11-L2', s:'Eiaculazione, contrazioni dell\'orgasmo.', po:'S2-S4', p:'Erezione di pene e clitoride, lubrificazione.' },
+};
+export const SCENARI = [
+  { n:'Sonno profondo', v:-.95, x:'Il vago domina. Battito e pressione toccano i valori più bassi della giornata.' },
+  { n:'Divano dopo pranzo', v:-.65, x:'Il sangue va all\'apparato digerente, lo stomaco lavora, le pupille sono piccole.' },
+  { n:'Lettura tranquilla', v:-.15, x:'I due sistemi si bilanciano. A riposo il cuore è frenato più che spinto.' },
+  { n:'Scale di corsa', v:.45, x:'Prima si toglie il freno del vago, in un paio di battiti. Poi, più lentamente, spinge il simpatico.' },
+  { n:'Esame orale', v:.7, x:'Bocca secca, mani sudate, stomaco chiuso. Nessun pericolo fisico, stessa risposta.' },
+  { n:'Un cane ti insegue', v:1, x:'Tutto per i muscoli: adrenalina nel sangue, bronchi aperti, glucosio dal fegato, digestione ferma.' },
+];
